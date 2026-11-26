@@ -1,0 +1,308 @@
+
+.posture-dashboard {
+  min-height: 100%;
+  background: #111d21;
+  color: #eff5f4;
+  padding: 20px 14px 24px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.posture-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 13px;
+}
+
+.posture-greeting {
+  font-size: 12px;
+  color: #a5b9bb;
+  margin: 0 0 7px;
+}
+
+.posture-header h1 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0 0 7px;
+  color: #eff5f4;
+}
+
+.posture-connection {
+  font-size: 11px;
+  color: #a5b9bb;
+  margin: 0;
+}
+
+.posture-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #8dd5c9;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.posture-settings {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 11px;
+  background: #24453f;
+  color: #8dd5c9;
+  display: grid;
+  place-items: center;
+}
+
+.posture-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.posture-optimal {
+  background: #24453f;
+  color: #8dd5c9;
+  border-radius: 15px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.posture-optimal h2 {
+  font-size: 15px;
+  margin: 0 0 3px;
+  font-weight: 500;
+}
+
+.posture-optimal p {
+  font-size: 10px;
+  margin: 0;
+  color: #b4d7d0;
+}
+
+.posture-card {
+  background: #1b2b30;
+  border-radius: 17px;
+  padding: 17px 14px;
+}
+
+.posture-card h2 {
+  color: #eff5f4;
+  font-size: 14px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.posture-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.posture-card-header span {
+  color: #8dd5c9;
+  font-size: 11px;
+}
+
+.posture-balance {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.posture-balance div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.posture-balance strong {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.posture-balance small {
+  font-size: 11px;
+  color: #a5b9bb;
+}
+
+.posture-right {
+  text-align: right;
+}
+
+.posture-bars {
+  display: flex;
+  gap: 4px;
+  height: 8px;
+  margin-top: 12px;
+}
+
+.posture-bar-left,
+.posture-bar-right {
+  border-radius: 10px;
+}
+
+.posture-bar-left {
+  width: 48%;
+  background: #1c8a80;
+}
+
+.posture-bar-right {
+  flex: 1;
+  background: #487d77;
+}
+
+.posture-note {
+  color: #a5b9bb;
+  font-size: 10px;
+  margin: 9px 0 0;
+}
+
+.posture-trunk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.posture-diagram {
+  position: relative;
+  width: 50%;
+  height: 110px;
+}
+
+.diagram-horizontal {
+  position: absolute;
+  top: 53px;
+  left: 20px;
+  right: 15px;
+  border-top: 1px solid #34494f;
+}
+
+.diagram-vertical {
+  position: absolute;
+  left: 50%;
+  top: 17px;
+  bottom: 15px;
+  border-left: 1px solid #34494f;
+}
+
+.diagram-circle {
+  position: absolute;
+  left: calc(50% - 23px);
+  top: 30px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #24453f;
+  display: grid;
+  place-items: center;
+}
+
+.diagram-circle span {
+  width: 8px;
+  height: 8px;
+  background: #1c8a80;
+  border: 1px solid #111d21;
+  border-radius: 50%;
+}
+
+.diagram-back,
+.diagram-left,
+.diagram-right,
+.diagram-forward {
+  position: absolute;
+  color: #a5b9bb;
+  font-size: 10px;
+}
+
+.diagram-back {
+  top: 0;
+  left: 43%;
+}
+
+.diagram-left {
+  left: 4px;
+  top: 49px;
+}
+
+.diagram-right {
+  right: 4px;
+  top: 49px;
+}
+
+.diagram-forward {
+  bottom: 0;
+  left: 36%;
+}
+
+.posture-angles {
+  flex: 1;
+}
+
+.posture-angles > div {
+  padding: 9px 0;
+  border-bottom: 1px solid #34494f;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.posture-angles > div:last-child {
+  border-bottom: 0;
+}
+
+.posture-angles strong {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.posture-angles span {
+  font-size: 10px;
+  color: #a5b9bb;
+}
+
+.posture-time {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.posture-progress {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.posture-progress > div {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #1b2b30;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #8dd5c9;
+}
+
+.posture-time-details strong {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.posture-time-details p {
+  font-size: 10px;
+  color: #a5b9bb;
+  margin: 3px 0;
+}
+
+.posture-time-details span {
+  font-size: 10px;
+  color: #8dd5c9;
+}

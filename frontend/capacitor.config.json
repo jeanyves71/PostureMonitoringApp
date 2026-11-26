@@ -1,0 +1,5 @@
+{
+  "appId": "com.posturemonitoring.app",
+  "appName": "Posture Monitoring",
+  "webDir": "dist"
+}

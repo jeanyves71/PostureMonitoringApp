@@ -1,0 +1,197 @@
+
+/* EXPLORE — HISTORY & TRENDS */
+
+.explore-screen {
+  min-height: calc(100dvh - 80px);
+  background: #111d21;
+  color: #eff5f4;
+  padding: 17px 14px 24px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.explore-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.explore-eyebrow {
+  color: #a5b9bb;
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.explore-header h1 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.explore-subtitle {
+  color: #a5b9bb;
+  font-size: 11px;
+  margin: 0;
+}
+
+.explore-settings {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 11px;
+  background: #24453f;
+  color: #8dd5c9;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* PERIOD FILTER */
+
+.explore-period-tabs {
+  display: flex;
+  background: #263a40;
+  border-radius: 13px;
+  padding: 4px;
+  margin-bottom: 12px;
+  gap: 3px;
+}
+
+.explore-period-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 9px;
+  min-height: 35px;
+  color: #a5b9bb;
+  background: transparent;
+  font-size: 12px;
+}
+
+.explore-period-tabs button.active {
+  background: #1b2b30;
+  color: #8dd5c9;
+  font-weight: 600;
+}
+
+/* CARDS */
+
+.explore-card {
+  background: #1b2b30;
+  border-radius: 17px;
+  padding: 17px 15px;
+  margin-bottom: 12px;
+}
+
+.explore-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.explore-card-heading h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.explore-card-heading > span {
+  color: #a5b9bb;
+  font-size: 11px;
+}
+
+.explore-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.explore-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.explore-score strong {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.explore-score span {
+  font-size: 13px;
+  color: #a5b9bb;
+}
+
+.explore-score-row p {
+  color: #a5b9bb;
+  font-size: 11px;
+  margin: 7px 0 0;
+}
+
+.explore-change {
+  background: #24453f;
+  color: #8dd5c9;
+  border-radius: 18px;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.explore-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  overflow: visible;
+}
+
+/* RECENT ALERTS */
+
+.explore-alerts {
+  padding-bottom: 7px;
+}
+
+.explore-alert {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #34494f;
+}
+
+.explore-alert:last-child {
+  border-bottom: none;
+}
+
+.explore-alert-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e6a28f;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.explore-alert-content {
+  flex: 1;
+}
+
+.explore-alert-time {
+  color: #a5b9bb;
+  font-size: 11px;
+}
+
+.explore-alert-content h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 6px 0;
+}
+
+.explore-alert-content p {
+  color: #a5b9bb;
+  font-size: 11px;
+  margin: 0;
+}

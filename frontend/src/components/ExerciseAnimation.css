@@ -1,0 +1,405 @@
+
+/* =========================================
+   EXERCISE ANIMATION CARD
+========================================= */
+
+.exercise-animation-card {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #172b2e;
+  border: 1px solid #3b6661;
+  color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* =========================================
+   EXERCISE HEADER
+========================================= */
+
+.exercise-animation-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.exercise-animation-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+.exercise-animation-header p {
+  margin: 5px 0 0;
+  color: #a8c7c2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.exercise-demo-badge {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: #8de2d0;
+  background: #244641;
+  padding: 6px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   ANIMATION DISPLAY AREA
+========================================= */
+
+.exercise-animation-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  padding: 12px 6px;
+  min-height: 230px;
+  border-radius: 12px;
+  background: #102125;
+  border: 1px solid #254447;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Matches the SVG in ExerciseAnimation.jsx */
+
+.physio-illustration,
+.exercise-person,
+.exercise-illustration {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* =========================================
+   CHIN TUCK ANIMATION
+========================================= */
+
+/*
+   The head moves horizontally backward
+   and returns to its starting position.
+*/
+
+.physio-chin.is-playing .physio-chin-head {
+  animation: physioChinTuck 4s ease-in-out infinite;
+}
+
+@keyframes physioChinTuck {
+  0%,
+  15%,
+  100% {
+    transform: translateX(8px);
+  }
+
+  45%,
+  70% {
+    transform: translateX(-12px);
+  }
+}
+
+/* =========================================
+   SEATED SIDE STRETCH ANIMATION
+========================================= */
+
+/*
+   Rotate the upper body around the lower
+   trunk, keeping the seated position.
+*/
+
+.physio-side.is-playing .physio-upper {
+  transform-box: view-box;
+  transform-origin: 153px 170px;
+  animation: physioSideStretch 5s ease-in-out infinite;
+}
+
+@keyframes physioSideStretch {
+  0%,
+  15%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  45%,
+  70% {
+    transform: rotate(14deg);
+  }
+}
+
+/* =========================================
+   SHOULDER BLADE SQUEEZE ANIMATION
+========================================= */
+
+/*
+   Both arms move inward slightly to
+   illustrate the shoulder movement.
+*/
+
+.physio-shoulders.is-playing .physio-shoulder-arms {
+  transform-box: view-box;
+  transform-origin: 153px 119px;
+  animation: physioShoulderSqueeze 4s ease-in-out infinite;
+}
+
+@keyframes physioShoulderSqueeze {
+  0%,
+  15%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  45%,
+  70% {
+    transform: scaleX(0.78);
+  }
+}
+
+/* =========================================
+   STANDING MOVEMENT ANIMATION
+========================================= */
+
+/*
+   The figure rises and returns to its
+   initial position.
+*/
+
+.physio-stand.is-playing .physio-standing {
+  animation: physioStandingMovement 5s ease-in-out infinite;
+}
+
+@keyframes physioStandingMovement {
+  0%,
+  15%,
+  100% {
+    transform: translateY(12px);
+  }
+
+  45%,
+  70% {
+    transform: translateY(-15px);
+  }
+}
+
+/* =========================================
+   MOVEMENT DIRECTION ARROWS
+========================================= */
+
+.exercise-direction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #a6e4d9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.exercise-direction-arrow {
+  font-size: 19px;
+  color: #7ce0c4;
+  line-height: 1;
+}
+
+.physio-illustration.is-playing
+.exercise-arrow,
+.physio-illustration.is-playing
+.physio-arrow {
+  animation: physioArrowPulse 2s ease-in-out infinite;
+}
+
+@keyframes physioArrowPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   PAUSE BEHAVIOR
+========================================= */
+
+/*
+   When React removes is-playing and adds
+   is-paused, the figure returns to its
+   default position.
+
+   If an animation is explicitly attached
+   to a paused figure, keep it paused.
+*/
+
+.physio-illustration.is-paused *,
+.exercise-paused * {
+  animation-play-state: paused !important;
+}
+
+/* =========================================
+   PLAYBACK CONTROLS
+========================================= */
+
+.exercise-animation-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.exercise-play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: #277c70;
+  border: 1px solid #4fa99b;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.exercise-play-button:hover {
+  background: #329386;
+}
+
+.exercise-play-button:active {
+  background: #206b60;
+}
+
+.exercise-restart-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: #294448;
+  border: 1px solid #3d6664;
+  border-radius: 10px;
+  color: #a9e3d9;
+  cursor: pointer;
+}
+
+.exercise-restart-button:hover {
+  background: #34575b;
+}
+
+.exercise-play-button:focus-visible,
+.exercise-restart-button:focus-visible {
+  outline: 2px solid #9debdc;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   EXERCISE INSTRUCTIONS
+========================================= */
+
+.exercise-instructions {
+  margin-top: 14px;
+  padding: 13px;
+  border-radius: 11px;
+  background: #223b3c;
+}
+
+.exercise-instruction-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8de2d0;
+  font-size: 12px;
+}
+
+.exercise-instructions p {
+  color: #e0eeee;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 10px 0;
+}
+
+.exercise-repetitions {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #294b47;
+  color: #a6e4d9;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* =========================================
+   EXERCISE SAFETY MESSAGE
+========================================= */
+
+.exercise-safety-note {
+  margin: 13px 0 0;
+  padding: 10px;
+  border-left: 3px solid #5ca99d;
+  border-radius: 5px;
+  background: #1b3335;
+  color: #b7d0cc;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 420px) {
+  .exercise-animation-card {
+    padding: 10px;
+  }
+
+  .exercise-animation-header h3 {
+    font-size: 13px;
+  }
+
+  .exercise-animation-stage {
+    min-height: 190px;
+    padding: 8px 3px;
+  }
+
+  .physio-illustration,
+  .exercise-person,
+  .exercise-illustration {
+    max-width: 100%;
+  }
+
+  .exercise-instructions {
+    padding: 11px;
+  }
+
+  .exercise-instructions p {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .physio-illustration.is-playing *,
+  .exercise-moving * {
+    animation: none !important;
+  }
+}

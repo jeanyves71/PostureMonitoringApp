@@ -1,0 +1,203 @@
+
+/* HOME — YOUR STREAK */
+
+.streak-screen {
+  min-height: calc(100dvh - 80px);
+  padding: 17px 14px 24px;
+  background: #111d21;
+  color: #eff5f4;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.streak-header {
+  margin-bottom: 14px;
+}
+
+.streak-eyebrow {
+  color: #a5b9bb;
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.streak-header h1 {
+  font-size: 23px;
+  line-height: 1.2;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.streak-subtitle {
+  font-size: 11px;
+  color: #a5b9bb;
+  margin: 0;
+}
+
+/* CURRENT STREAK */
+
+.streak-current-card {
+  background: #24453f;
+  border-radius: 16px;
+  padding: 17px 16px;
+  margin-bottom: 12px;
+}
+
+.streak-section-label {
+  color: #8dd5c9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin: 0 0 8px;
+}
+
+.streak-current-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.streak-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.streak-count strong {
+  color: #8dd5c9;
+  font-size: 43px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.streak-count span {
+  color: #8dd5c9;
+  font-size: 13px;
+}
+
+.streak-large-check {
+  color: #8dd5c9;
+  flex-shrink: 0;
+}
+
+.streak-complete {
+  color: #8dd5c9;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 13px 0 0;
+}
+
+/* GENERAL CARDS */
+
+.streak-card {
+  background: #1b2b30;
+  border-radius: 16px;
+  padding: 17px 15px;
+  margin-bottom: 12px;
+}
+
+.streak-card h2 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: #eff5f4;
+}
+
+.streak-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.streak-card-heading > span {
+  font-size: 10px;
+  color: #a5b9bb;
+}
+
+/* YOUR WEEK */
+
+.streak-week {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.streak-day-circle {
+  width: 27px;
+  height: 27px;
+  background: #24453f;
+  color: #8dd5c9;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.streak-day > span {
+  font-size: 10px;
+  color: #a5b9bb;
+}
+
+/* TODAY'S GOAL */
+
+.streak-goal-card .streak-card-heading strong {
+  color: #8dd5c9;
+  font-size: 15px;
+}
+
+.streak-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #34494f;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 17px 0 13px;
+}
+
+.streak-progress-fill {
+  height: 100%;
+  background: #1c8a80;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.streak-goal-card > p {
+  color: #a5b9bb;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0 0 7px;
+}
+
+.streak-goal-card > .streak-goal-note {
+  color: #8dd5c9;
+  margin-bottom: 0;
+}
+
+/* TOTAL POINTS */
+
+.streak-points-card {
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.streak-points-card h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.streak-points-card p {
+  color: #a5b9bb;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.streak-points-card p:last-child {
+  margin-bottom: 0;
+}
