@@ -1,0 +1,15 @@
+/* Compact DuoPosture live dashboard */
+.duo-live { display: flex; flex-direction: column; gap: 10px; }
+.duo-live .duo-card { background: #192d34; border-radius: 12px; padding: 14px; margin: 0; color: #eef5f5; }
+.duo-card h2 { font-size: 15px; margin: 0 0 12px; }
+.duo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.duo-spacer { flex: 1; }
+.duo-button { background: #285357; color: #e0f5f2; border: 1px solid #41696d; border-radius: 7px; padding: 7px 10px; cursor: pointer; font: inherit; }
+.duo-button:disabled { opacity: .45; cursor: default; }
+.duo-calibration { border-top: 1px solid #365057; padding-top: 10px; margin-top: 10px; }
+.duo-card .muted-text { color: #a9bec2; font-size: 12px; margin: 8px 0 0; }
+.duo-error { color: #fca5a5; font-size: 12px; overflow-wrap: anywhere; }
+.duo-cushion { display: block; width: 100%; max-width: 310px; margin: auto; }
+.duo-center { text-align: center; }
+.duo-body { width: 80px; flex-shrink: 0; }
+.duo-upper { flex: 1; min-width: 130px; display: grid; gap: 12px; }

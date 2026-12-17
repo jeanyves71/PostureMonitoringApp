@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Activity,
   House,
@@ -10,12 +10,15 @@ import {
   CheckCircle2,
   Plus,
   ArrowLeft,
+  Bluetooth, AlertCircle,
 } from "lucide-react";
 
 import SettingsScreen from "./screens/SettingsScreen";
 import PostureTips from "./components/PostureTips";
 import "./App.css";
-import { DEMO_POSTURE, INITIAL_SENSOR_STATE } from "./sensorData";
+import { DEMO_POSTURE, decodeSensorPacket, calculateCushionDistribution, getPostureStatus, getUpperBodyStatus } from "./sensorData";
+import { connectDuoPosture, disconnectDuoPosture, calibrateDuoPosture } from "./bluetooth";
+import "./LiveDashboard.css";
 
 const friends = [
   { name: "@maya", streak: 9, points: 900 },
@@ -87,11 +90,88 @@ function App() {
   const [leaderboardTab, setLeaderboardTab] =
     useState("Friends");
 
-  // Keep demo values separate from future live Bluetooth measurements.
-  // Do not display made-up measurements when real sensors are disconnected.
-  const [sensorState] = useState(INITIAL_SENSOR_STATE);
-  const posture = DEMO_POSTURE; // Existing dashboard remains in explicit demo mode.
-  const isDemoMode = sensorState.mode === "demo";
+  const posture = DEMO_POSTURE;
+  const [connection, setConnection] = useState("disconnected");
+  const [packet, setPacket] = useState(null);
+  const [deviceError, setDeviceError] = useState("");
+  const [calibrationRequested, setCalibrationRequested] = useState(false);
+  const lastPacket = useRef(0);
+  const calibrationDeadline = useRef(0);
+  const busy = useRef(false);
+  const generation = useRef(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (lastPacket.current && Date.now() - lastPacket.current > 5000) {
+        setPacket(null);
+      }
+      if (calibrationDeadline.current && Date.now() > calibrationDeadline.current) {
+        calibrationDeadline.current = 0;
+        setCalibrationRequested(false);
+        setDeviceError("Calibration confirmation timed out. Please try again.");
+      }
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  function clearDevice() {
+    lastPacket.current = 0;
+    calibrationDeadline.current = 0;
+    setPacket(null);
+    setCalibrationRequested(false);
+    setConnection("disconnected");
+  }
+
+  async function toggleDevice() {
+    if (busy.current) return;
+    busy.current = true;
+    setDeviceError("");
+    const attempt = ++generation.current;
+    try {
+      if (connection === "connected") {
+        await disconnectDuoPosture();
+        clearDevice();
+      } else {
+        setConnection("connecting");
+        await connectDuoPosture(value => {
+          if (generation.current !== attempt) return;
+          const next = decodeSensorPacket(value);
+          if (!next) return;
+          lastPacket.current = Date.now();
+          setPacket(next);
+          if (next.calibrating) {
+            calibrationDeadline.current = 0;
+            setCalibrationRequested(false);
+          }
+        }, () => {
+          if (generation.current === attempt) {
+            generation.current++;
+            clearDevice();
+          }
+        });
+        if (generation.current === attempt) setConnection("connected");
+        else await disconnectDuoPosture();
+      }
+    } catch (error) {
+      clearDevice();
+      setDeviceError(error?.message || "Bluetooth connection failed.");
+    } finally {
+      busy.current = false;
+    }
+  }
+
+  async function requestCalibration() {
+    if (calibrationRequested || packet?.calibrating) return;
+    setDeviceError("");
+    setCalibrationRequested(true);
+    calibrationDeadline.current = Date.now() + 15000;
+    try { await calibrateDuoPosture(); }
+    catch (error) {
+      calibrationDeadline.current = 0;
+      setCalibrationRequested(false);
+      setDeviceError(error?.message || "Calibration command failed.");
+    }
+  }
 
   // ----------------------------------------
   // LOGIN
@@ -201,6 +281,9 @@ function App() {
   // ----------------------------------------
 
   function handleLogout() {
+    generation.current++;
+    disconnectDuoPosture().catch(() => {});
+    clearDevice();
     localStorage.removeItem(SESSION_KEY);
 
     setUser(null);
@@ -307,174 +390,30 @@ function App() {
   // ----------------------------------------
 
   function LiveScreen() {
+    const live = connection === "connected" ? packet : null;
+    const ready = live && !calibrationRequested;
+    const status = getPostureStatus(ready ? live : null);
+    const distribution = calculateCushionDistribution(live);
+    const upper = getUpperBodyStatus(ready ? live : null);
+    const statusName = calibrationRequested ? "Calibration requested" : connection !== "connected" ? "Sensors disconnected" : status.name;
+    const statusColor = calibrationRequested ? "#38bdf8" : status.color;
+    const positions = [[50,38],[30,53],[70,53],[36,116],[64,116]];
+    const individual = upper ? [upper.neck, upper.leftShoulder, upper.rightShoulder, upper.leftLowerBack, upper.rightLowerBack] : [];
     return (
-      <>
-        <Header
-          eyebrow={`Good morning, ${
-            user?.name || "User"
-          }`}
-          title="Your posture"
-          subtitle={isDemoMode ? "• Demo mode · Sensors not connected" : "• Live sensor readings"}
-        />
-
-        {/* POSTURE STATUS */}
-
-        <section className="posture-status">
-          <CheckCircle2 size={23} />
-
-          <div>
-            <strong>
-              {isDemoMode ? "Demo posture: Optimal" : "Posture: Optimal"}
-            </strong>
-
-            <p>
-              You're sitting in a balanced position.
-            </p>
-          </div>
+      <div className="duo-live">
+        {Header({eyebrow:"DUOPOSTURE", title:"Live monitoring", subtitle:"Real-time sensor monitoring"})}
+        <section className="dashboard-card duo-card">
+          <div className="duo-row"><Bluetooth size={18}/><strong>DuoPosture device</strong><span className="duo-spacer"/><span>{connection === "connected" ? "Connected" : connection === "connecting" ? "Connecting…" : "Disconnected"}</span><button className="duo-button" disabled={connection === "connecting"} onClick={toggleDevice}>{connection === "connected" ? "Disconnect" : "Connect"}</button></div>
+          <div className="duo-row duo-calibration"><span>{calibrationRequested || live?.calibrating ? "Calibrating…" : live?.calibrated ? "Calibration completed" : "Calibration required"}</span><span className="duo-spacer"/><button className="duo-button" disabled={!live || calibrationRequested || live.calibrating} onClick={requestCalibration}>{live?.calibrated ? "Recalibrate" : "Calibrate"}</button></div>
+          <p className="muted-text">Sit comfortably with all eight sensors fitted before calibration.</p>
+          {deviceError && <p role="alert" className="duo-error">{deviceError}</p>}
         </section>
-
-        {/* SEAT BALANCE */}
-
-        <section className="dashboard-card">
-          <div className="card-title-row">
-            <h2>Seat balance</h2>
-
-            <span className="accent-text">
-              Demo
-            </span>
-          </div>
-
-          <div className="seat-values">
-            <div>
-              <strong>
-                {posture.left}%
-              </strong>
-
-              <span>Left</span>
-            </div>
-
-            <div className="right-value">
-              <strong>
-                {posture.right}%
-              </strong>
-
-              <span>Right</span>
-            </div>
-          </div>
-
-          <div className="balance-bars">
-            <div
-              style={{
-                flex: posture.left,
-              }}
-              className="balance-left"
-            />
-
-            <div
-              style={{
-                flex: posture.right,
-              }}
-              className="balance-right"
-            />
-          </div>
-
-          <p className="muted-text">
-            {isDemoMode ? "Demo: evenly distributed" : "Evenly distributed"}
-          </p>
-        </section>
-
-        {/* TRUNK POSITION */}
-
-        <section className="dashboard-card">
-          <h2>Trunk position</h2>
-
-          <p className="muted-text">
-            {isDemoMode ? "Demo: within your optimal zone" : "Within your optimal zone"}
-          </p>
-
-          <div className="trunk-layout">
-            <div className="trunk-diagram">
-              <span className="trunk-back">
-                Back
-              </span>
-
-              <span className="trunk-left">
-                L
-              </span>
-
-              <span className="trunk-right">
-                R
-              </span>
-
-              <div className="trunk-horizontal" />
-              <div className="trunk-vertical" />
-
-              <div className="trunk-circle">
-                <span />
-              </div>
-
-              <span className="trunk-forward">
-                Forward
-              </span>
-            </div>
-
-            <div className="trunk-readings">
-              <div>
-                <strong>
-                  {posture.forwardTilt}°
-                </strong>
-
-                <span>
-                  Forward tilt
-                </span>
-              </div>
-
-              <div>
-                <strong>
-                  {posture.rightLean}°
-                </strong>
-
-                <span>
-                  Right lean
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* TODAY'S POSTURE TIME */}
-
-        <section className="dashboard-card">
-          <h2>
-            Today's posture time
-          </h2>
-
-          <div className="posture-time-layout">
-            <div className="progress-circle">
-              <span>75%</span>
-            </div>
-
-            <div>
-              <strong className="posture-hours">
-                {posture.goodHours}h
-              </strong>
-
-              <p className="muted-text">
-                in good posture /{" "}
-                {posture.sittingHours}h sitting
-              </p>
-
-              <p className="accent-text small-text">
-                7-day streak · +100 pts today
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* NEW: POSTURE CORRECTION TIPS */}
-
+        <section className="dashboard-card duo-card"><h2>Current posture</h2><div className="duo-row" style={{color:statusColor}}>{ready && status.tier === 0 ? <CheckCircle2 size={25}/> : <AlertCircle size={25}/>}<div><strong>{statusName}</strong><p className="muted-text">{ready && status.tier === 0 ? "Within reference thresholds" : "Prototype monitoring · all sensors required"}</p></div></div></section>
+        <section className="dashboard-card duo-card"><h2>Cushion distribution</h2><svg className="duo-cushion" viewBox="0 0 300 240" role="img" aria-label="Relative cushion sensor distribution"><rect x="25" y="5" width="250" height="225" rx="38" fill="#213b41" stroke="#36575d"/>{[[150,60,"Rear","rear"],[87,163,"Left thigh","left"],[213,163,"Right thigh","right"]].map(([x,y,label,key]) => <g key={key}><circle cx={x} cy={y} r="46" fill="#23595d"/><text x={x} y={y-7} fontSize="13" fill="#b8d7d8" textAnchor="middle">{label}</text><text x={x} y={y+18} fontSize="27" fontWeight="bold" fill="white" textAnchor="middle">{distribution ? `${Math.round(distribution[key])}%` : "—"}</text></g>)}</svg><p className="muted-text duo-center">Relative sensor signals · not calibrated pressure</p></section>
+        <section className="dashboard-card duo-card"><h2>Upper-body monitoring</h2><div className="duo-row"><svg className="duo-body" viewBox="0 0 100 145" aria-label="Wearable sensor locations" role="img"><circle cx="50" cy="17" r="13" fill="#344c54" stroke="#55737a"/><path d="M43 30 V39 Q20 39 17 53 L5 98 L15 102 L29 65 L28 130 Q50 142 72 130 L71 65 L85 102 L95 98 L83 53 Q80 39 57 39 V30Z" fill="#344c54" stroke="#55737a"/>{positions.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="5" fill={individual[i]?.color || "#64748b"}/>)}</svg><div className="duo-upper">{[["Neck",upper?.neck],["Shoulders",upper?.shoulders],["Lower back",upper?.lowerBack]].map(([label,result])=><div className="duo-row" key={label}><span>{label}</span><span className="duo-spacer"/><span style={{color:result?.color || "#94a3b8"}}>{result ? result.name === "Optimal posture" ? "Normal" : result.name : "—"}</span></div>)}</div></div></section>
+        <section className="dashboard-card duo-card"><h2>Today's posture time</h2><p className="muted-text">Session tracking not yet available.</p></section>
         <PostureTips />
-      </>
+      </div>
     );
   }
 
@@ -488,7 +427,7 @@ function App() {
         <Header
           eyebrow="A little better, every day"
           title="Your streak"
-          subtitle="Healthy habits, at your pace."
+          subtitle="Demo statistics · not recorded measurements"
         />
 
         <section className="streak-card">
@@ -616,7 +555,7 @@ function App() {
         <Header
           eyebrow="Your progress"
           title="History & trends"
-          subtitle="Small adjustments. Lasting habits."
+          subtitle="Demo history · not recorded measurements"
         />
 
         <div className="segmented-tabs">
@@ -1194,7 +1133,7 @@ function App() {
   function renderScreen() {
     switch (screen) {
       case "live":
-        return <LiveScreen />;
+        return LiveScreen();
 
       case "home":
         return <HomeScreen />;
@@ -1217,7 +1156,7 @@ function App() {
         );
 
       default:
-        return <LiveScreen />;
+        return LiveScreen();
     }
   }
 
@@ -1235,9 +1174,9 @@ function App() {
         {renderScreen()}
       </div>
 
-      {screen !== "settings" && (
-        <BottomNavigation />
-      )}
+     {screen !== "settings" && (
+  BottomNavigation()
+)}
     </div>
   );
 }
